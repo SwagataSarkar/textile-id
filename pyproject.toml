@@ -1,0 +1,37 @@
+[project]
+name = "textile-id"
+version = "0.1.0"
+description = "Identify Indian handloom sarees from photos and explain the identification."
+readme = "README.md"
+requires-python = ">=3.12,<3.14"
+dependencies = [
+    # Apple-silicon VLM inference and LoRA training. macOS only: on Linux these are skipped
+    # so the data, baseline and Chroma code (and the tests) still install and run.
+    "mlx>=0.32; sys_platform == 'darwin'",
+    "mlx-vlm[train]>=0.8.4; sys_platform == 'darwin'",
+    # SigLIP baseline
+    "torch>=2.6",
+    "transformers>=5.0",
+    "huggingface-hub>=1.0",
+    "scikit-learn>=1.10",
+    "numpy>=2.0",
+    "matplotlib>=3.9",
+    "pillow>=11.0",
+    # Style knowledge base
+    "chromadb>=1.0",
+    "pyyaml>=6.0",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.0"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/textile_id"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
