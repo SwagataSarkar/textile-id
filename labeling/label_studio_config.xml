@@ -1,0 +1,96 @@
+<View>
+  <!-- One task = one saree. Task data keys: drape, pallu, closeup, reverse (back of the close-up area), saree_id, source_id, provenance_note -->
+  <Header value="Saree $saree_id  |  source: $source_id"/>
+  <Text name="prov" value="$provenance_note"/>
+
+  <View style="display:flex; gap:8px">
+    <View style="flex:1"><Header value="Drape" size="6"/><Image name="drape" value="$drape" zoom="true"/></View>
+    <View style="flex:1"><Header value="Pallu" size="6"/><Image name="pallu" value="$pallu" zoom="true"/></View>
+    <View style="flex:1"><Header value="Weave close-up" size="6"/><Image name="closeup" value="$closeup" zoom="true"/></View>
+    <View style="flex:1"><Header value="Reverse close-up" size="6"/><Image name="reverse" value="$reverse" zoom="true"/></View>
+  </View>
+
+  <Header value="Evidence boxes: draw a box for every motif or technique you tick below"/>
+  <RectangleLabels name="ev_drape" toName="drape">
+    <Label value="motif" background="#e67e22"/><Label value="technique" background="#2980b9"/><Label value="loom_tell" background="#27ae60"/>
+  </RectangleLabels>
+  <RectangleLabels name="ev_pallu" toName="pallu">
+    <Label value="motif" background="#e67e22"/><Label value="technique" background="#2980b9"/><Label value="loom_tell" background="#27ae60"/>
+  </RectangleLabels>
+  <RectangleLabels name="ev_closeup" toName="closeup">
+    <Label value="motif" background="#e67e22"/><Label value="technique" background="#2980b9"/><Label value="loom_tell" background="#27ae60"/>
+  </RectangleLabels>
+  <RectangleLabels name="ev_reverse" toName="reverse">
+    <Label value="motif" background="#e67e22"/><Label value="technique" background="#2980b9"/><Label value="loom_tell" background="#27ae60"/>
+  </RectangleLabels>
+  <TextArea name="ev_note" toName="drape" perRegion="true" placeholder="Name the motif/technique this box shows (e.g. korvai join, narikunj)" maxSubmissions="1"/>
+
+  <Header value="Style"/>
+  <Choices name="style" toName="drape" choice="single-radio" required="true">
+    <Choice value="Kanjivaram"/><Choice value="Banarasi"/><Choice value="Paithani"/>
+    <Choice value="Patola"/><Choice value="Pochampally ikat"/>
+    <Choice value="Other handloom / other ikat" hint="Reject class: Odisha ikat, Arani, Dharmavaram, Mysore silk, Rajkot single ikat patola, etc."/>
+    <Choice value="Unsure"/>
+  </Choices>
+
+  <Header value="Technique (tick only what is visible)"/>
+  <Choices name="technique" toName="drape" choice="multiple">
+    <Choice value="Korvai (interlocked border)"/><Choice value="Petni (interlocked pallu)"/>
+    <Choice value="Brocade kadhua"/><Choice value="Brocade fekuan"/><Choice value="Tanchoi"/>
+    <Choice value="Tapestry / kadiyal interlock"/>
+    <Choice value="Double ikat"/><Choice value="Single ikat (warp)"/><Choice value="Single ikat (weft)"/>
+    <Choice value="Zari extra-weft"/><Choice value="Plain / checks"/>
+  </Choices>
+
+  <Header value="Motifs (tick only what is visible)"/>
+  <Choices name="motifs" toName="drape" choice="multiple" layout="inline">
+    <Choice value="temple border (gopuram)"/><Choice value="mayil (peacock, Kanjivaram)"/><Choice value="annam (swan)"/>
+    <Choice value="rudraksham"/><Choice value="kattam (checks)"/><Choice value="mango / paisley"/><Choice value="yazhi"/>
+    <Choice value="butidar"/><Choice value="jaal"/><Choice value="jangla"/><Choice value="kalga-bel"/><Choice value="shikargah"/><Choice value="konia"/>
+    <Choice value="mor (peacock, Paithani)"/><Choice value="popat / munia (parrot)"/><Choice value="asavali vine"/><Choice value="kamal (lotus)"/><Choice value="narali"/>
+    <Choice value="narikunj"/><Choice value="paan bhat"/><Choice value="chhabdi bhat"/><Choice value="ratan chowk"/><Choice value="nava ratna"/><Choice value="vohra gaji"/>
+    <Choice value="ikat diamond / chevron"/><Choice value="ikat grid"/><Choice value="figurative (elephant, parrot, dancer)"/>
+    <Choice value="other motif (describe in notes)"/>
+  </Choices>
+
+  <Header value="Loom"/>
+  <Choices name="loom" toName="drape" choice="single-radio" required="true">
+    <Choice value="Handloom"/><Choice value="Powerloom"/><Choice value="Printed imitation"/><Choice value="Unsure"/>
+  </Choices>
+
+  <Header value="Region (from provenance, not the image)"/>
+  <Choices name="region" toName="drape" choice="single-radio">
+    <Choice value="Kanchipuram TN"/><Choice value="Arani TN"/><Choice value="Varanasi UP"/>
+    <Choice value="Paithan MH"/><Choice value="Yeola MH"/><Choice value="Patan GJ"/><Choice value="Rajkot GJ"/>
+    <Choice value="Pochampally / Nalgonda TG"/>
+    <Choice value="Odisha"/><Choice value="Dharmavaram AP"/><Choice value="Mysore KA"/><Choice value="Other region"/><Choice value="Unknown"/>
+  </Choices>
+
+  <Header value="Fibre"/>
+  <Choices name="fibre" toName="drape" choice="single-radio">
+    <Choice value="Mulberry silk"/><Choice value="Silk-cotton"/><Choice value="Cotton"/><Choice value="Synthetic / art silk"/><Choice value="Unsure"/>
+  </Choices>
+
+  <Header value="Zari"/>
+  <Choices name="zari" toName="drape" choice="single-radio">
+    <Choice value="Real (silver-gilt)"/><Choice value="Tested / imitation"/><Choice value="None"/><Choice value="Unsure"/>
+  </Choices>
+
+  <Header value="Provenance tier"/>
+  <Choices name="provenance_tier" toName="drape" choice="single-radio" required="true">
+    <Choice value="A" hint="Maker or museum record names weaver, workshop or co-op"/>
+    <Choice value="B" hint="Certified: Handloom Mark / GI authorised user / co-op tag, plus visual consistency"/>
+    <Choice value="C" hint="Reputable seller label only"/>
+    <Choice value="D" hint="Unverified marketplace label"/>
+  </Choices>
+
+  <Header value="Photo quality"/>
+  <Choices name="photo_issues" toName="drape" choice="multiple" layout="inline">
+    <Choice value="view missing"/><Choice value="blurred"/><Choice value="watermark over motif"/><Choice value="heavy filter / colour cast"/><Choice value="photos show different sarees"/>
+  </Choices>
+
+  <Header value="Your confidence in the style label"/>
+  <Rating name="labeler_confidence" toName="drape" maxRating="3" required="true"/>
+
+  <TextArea name="notes" toName="drape" placeholder="Anything unusual, or why you chose Unsure" rows="3"/>
+</View>

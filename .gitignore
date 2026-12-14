@@ -1,0 +1,14 @@
+__pycache__/
+*.pyc
+.venv/
+.pytest_cache/
+*.egg-info/
+
+# Photos, generated tables, caches and model outputs stay local
+data/*
+!data/README.md
+!data/metadata_template.csv
+data_dummy/
+runs/
+adapters/
+.DS_Store

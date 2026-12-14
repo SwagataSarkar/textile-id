@@ -1,0 +1,46 @@
+# LoRA stub for saree identification with Qwen3-VL-4B (4-bit) on a 24 GB M4 Pro.
+#
+#   uv run scripts/build_lora_dataset.py                              # writes data/lora/*.jsonl
+#   uv run python -m mlx_vlm.train -c configs/lora_qwen3vl_4b.yaml --dry-run   # validate only
+#   uv run python -m mlx_vlm.train -c configs/lora_qwen3vl_4b.yaml
+#
+# Keys are mlx_vlm.train options (mlx-vlm 0.8.x); see `python -m mlx_vlm.train --describe`.
+# Any key can be overridden on the command line, e.g. --iters 50.
+#
+# Images are capped at 768 px (longest side) by build_lora_dataset.py, not here, so the aspect
+# ratio is kept. At 768 px Qwen3-VL uses roughly 576 visual tokens per photo, so four photos plus
+# prompt and answer fit in 4096 tokens.
+#
+# Target output (assistant turn): {style, technique, motifs, region, confidence, visual_evidence}
+# For final runs copy this file, set model to mlx-community/Qwen3-VL-8B-Instruct-4bit and
+# output_path to adapters/qwen3vl-8b-sft.
+
+model: mlx-community/Qwen3-VL-4B-Instruct-4bit
+data: data/lora                     # train.jsonl / valid.jsonl
+output_path: adapters/qwen3vl-4b-sft
+
+train_type: lora
+lora_rank: 16
+lora_alpha: 32.0
+lora_dropout: 0.05
+# target_modules: omitted = mlx-vlm picks the language-model attention/MLP projections.
+# Vision tower stays frozen (add train_vision: true only if the baseline shows weave detail is lost).
+
+batch_size: 1
+gradient_accumulation_steps: 8      # effective batch of 8 sarees
+grad_checkpoint: true
+max_seq_length: 4096
+train_on_completions: true          # loss on the JSON answer only, not the prompt
+
+learning_rate: 1.0e-4
+lr_schedule: cosine_decay
+min_learning_rate: 1.0e-6
+warmup_steps: 20
+iters: 2000                         # one iter = one saree, so ~1 epoch over ~2,000 training sarees (250 updates); set from your data size
+
+steps_per_report: 10
+steps_per_eval: 100
+val_batches: 50
+steps_per_save: 100
+max_memory_gb: 20                   # save and stop instead of swapping on a 24 GB machine
+seed: 0
